@@ -115,12 +115,12 @@ function App() {
       <header className="topbar">
         <button className="mobile-menu" onClick={() => setMobileOpen(!mobileOpen)}><Menu/></button>
         <div className="search-box"><Search size={18}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search transactions..."/></div>
-        <div className="top-actions"><button className="icon-btn notification" onClick={() => setNotice('You are all caught up!')}><Bell size={20}/><span>2</span></button><div className="avatar">JD</div><div className="profile-name">John Doe <ChevronDown size={15}/></div></div>
+        <div className="top-actions"><button className="icon-btn notification" onClick={() => setNotice('You are all caught up!')}><Bell size={20}/><span>2</span></button><div className="avatar">ZA</div><div className="profile-name">Zoya Ansari<ChevronDown size={15}/></div></div>
       </header>
       <div className="content">
         {notice && <div className="toast"><Check size={16}/>{notice}<button onClick={() => setNotice('')}><X size={15}/></button></div>}
         <div className="page-heading">
-          <div><h1>{location.pathname === '/' ? <>Welcome back, John! <span className="wave">👋</span></> : title}</h1><p>{location.pathname === '/' ? "Let's manage your finances smartly." : `Review and manage your ${title.toLowerCase()} in one place.`}</p></div>
+          <div><h1>{location.pathname === '/' ? <>Welcome back, Zoya! <span className="wave">👋</span></> : title}</h1><p>{location.pathname === '/' ? "Let's manage your finances smartly." : `Review and manage your ${title.toLowerCase()} in one place.`}</p></div>
           <button className="date-select"><CalendarDays size={17}/> April 2025 <ChevronDown size={15}/></button>
         </div>
 
@@ -201,7 +201,7 @@ function Savings({goal,setGoal,goalSaved,setGoalSaved}) {
   return <div className="two-column"><div className="panel page-panel"><div className="panel-heading"><h3><Target/> Laptop Fund</h3></div><div className="goal-visual">💻</div><div className="goal-progress"><strong>{pct}%</strong><span>of your goal completed</span></div><div className="progress-track"><div className="progress-fill" style={{width:`${pct}%`}}/></div><p className="goal-amount">{money(goalSaved)} saved of {money(goal)}</p><label className="field-label">Savings target (₹)<input type="number" min="1" value={goal} onChange={e=>setGoal(Number(e.target.value))}/></label><label className="field-label">Amount saved (₹)<input type="number" min="0" value={goalSaved} onChange={e=>setGoalSaved(Number(e.target.value))}/></label></div><div className="panel page-panel"><div className="panel-heading"><h3>Keep going!</h3></div><p className="muted-copy">Small, consistent contributions can help you reach your savings goal. Update your saved amount as you put money aside.</p><div className="savings-milestone"><span>Remaining to save</span><b>{money(Math.max(0,goal-goalSaved))}</b></div></div></div>
 }
 function SettingsPage({income,setIncome,dailyLimit,setDailyLimit}) {
-  return <div className="panel page-panel settings-form"><div className="panel-heading"><h3>Personal preferences</h3></div><label className="field-label">Display name<input defaultValue="John Doe"/></label><label className="field-label">Monthly income (₹)<input type="number" value={income} onChange={e=>setIncome(Number(e.target.value))}/></label><label className="field-label">Daily allowance (₹)<input type="number" value={dailyLimit} onChange={e=>setDailyLimit(Number(e.target.value))}/><small>Changes are saved automatically in this browser.</small></label><div className="notice-box"><Lightbulb/> This college-project demo stores data locally in your browser. It does not connect to a real bank account.</div></div>
+  return <div className="panel page-panel settings-form"><div className="panel-heading"><h3>Personal preferences</h3></div><label className="field-label">Display name<input defaultValue="Zoya Ansari"/></label><label className="field-label">Monthly income (₹)<input type="number" value={income} onChange={e=>setIncome(Number(e.target.value))}/></label><label className="field-label">Daily allowance (₹)<input type="number" value={dailyLimit} onChange={e=>setDailyLimit(Number(e.target.value))}/><small>Changes are saved automatically in this browser.</small></label><div className="notice-box"><Lightbulb/> This college-project demo stores data locally in your browser. It does not connect to a real bank account.</div></div>
 }
 function Empty({text}) { return <div className="empty-state"><CircleDollarSign size={28}/><p>{text}</p></div> }
 function TransactionModal({initial,onClose,onSave}) {
